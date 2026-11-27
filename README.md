@@ -10,7 +10,9 @@ A console budget planner written in Java for students. You set a total budget, s
 - Edit a category later without going over the total budget
 - Record expenses as you spend
 - View a summary of your budget
-- Saves after every change and loads your last budget when the program starts
+- Saves to budget_data.txt after every change and loads your last budget when the program starts
+
+The categories are rent or boarding house, food, bills, transportation, school needs, savings, emergency fund, and personal and fun.
 
 ## Requirements
 
