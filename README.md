@@ -55,4 +55,7 @@ Add a screenshot of the menu here.
 
 ## Team
 
-Add the team members and what each person worked on here.
+Dex Sears P. Bucane
+Marl Rafael A. Costan
+Louise Jade R. Pomicpic
+Trisha Sophia I. Tutor
