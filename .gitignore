@@ -9,3 +9,4 @@ bin/
 *.iml
 
 # add the name of the saved budget data file below so test data does not get uploaded
+budgetdata.txt
