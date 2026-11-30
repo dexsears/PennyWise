@@ -55,7 +55,7 @@ Add a screenshot of the menu here.
 
 ## Team
 
-Dex Sears P. Bucane
-Marl Rafael A. Costan
-Louise Jade R. Pomicpic
-Trisha Sophia I. Tutor
+- Dex Sears P. Bucane
+- Marl Rafael A. Costan
+- Louise Jade R. Pomicpic
+- Trisha Sophia I. Tutor
