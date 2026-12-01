@@ -3,6 +3,9 @@
 out/
 bin/
 
+*.class
+budget_data.txt
+
 # editor folders
 .idea/
 .vscode/
