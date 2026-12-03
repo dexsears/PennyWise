@@ -1,10 +1,3 @@
-// BudgetPlanner.java - main class (Member 1)
-// This file assumes the other files already exist.
-//   Budget.totalBudget, Budget.allotted[], Budget.spent[], Budget.CATEGORY_NAMES
-//   InputHelper.readNumber(String prompt) and InputHelper.readChoice(String prompt, int min, int max)
-//   DataStorage.saveData(Budget) and DataStorage.loadData()
-//   ExpenseTracker.recordExpense(Budget)
-
 public class BudgetPlanner {
 
     public static void main(String[] args) {
