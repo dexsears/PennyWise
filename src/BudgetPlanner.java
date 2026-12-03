@@ -9,13 +9,13 @@ public class BudgetPlanner {
 
         boolean running = true;
         while (running) {
-            printMenu();
+            InputHelper.showMenu();
             int choice = InputHelper.readChoice("Choose an option", 1, 5);
 
             if (choice == 1) {
                 setupBudget(budget);
             } else if (choice == 2) {
-                showSummary(budget);
+                InputHelper.showSummary(budget);
             } else if (choice == 3) {
                 editCategory(budget);
             } else if (choice == 4) {
@@ -28,16 +28,6 @@ public class BudgetPlanner {
             DataStorage.saveData(budget);
         }
         System.out.println("Your data is saved. Goodbye!");
-    }
-
-    static void printMenu() {
-        System.out.println();
-        System.out.println("===== PENNYWISE =====");
-        System.out.println("1. Set up budget");
-        System.out.println("2. View summary");
-        System.out.println("3. Edit a category");
-        System.out.println("4. Record an expense");
-        System.out.println("5. Exit");
     }
 
     // TODO 1 - ask for the total budget, then ask how much goes to each category.
@@ -64,19 +54,13 @@ public class BudgetPlanner {
         System.out.println("Budget set up.");
     }
 
-    static void showSummary(Budget budget) {
-        System.out.printf("%-25s %10s %10s %10s%n", "Category", "Allotted", "Spent", "Left");
-        for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
-            double left = budget.allotted[i] - budget.spent[i];
-            System.out.printf("%-25s %10.2f %10.2f %10.2f%n",
-                    Budget.CATEGORY_NAMES[i], budget.allotted[i], budget.spent[i], left);
-        }
-        System.out.printf("Total budget %.2f, allotted %.2f, spent %.2f%n",
-                budget.totalBudget, totalAllotted(budget), totalSpent(budget));
-    }
-
     // TODO 2 - let the student change the amount for one category.
     static void editCategory(Budget budget) {
+        if (budget.totalBudget == 0) {
+            System.out.println("Set up a budget first.");
+            return;
+        }
+
         for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
             System.out.printf("%d. %s (allotted %.2f)%n", i + 1, Budget.CATEGORY_NAMES[i], budget.allotted[i]);
         }
@@ -84,9 +68,8 @@ public class BudgetPlanner {
         // The menu starts at 1 but arrays start at 0, so subtract 1.
         int pick = InputHelper.readChoice("Which category", 1, Budget.CATEGORY_NAMES.length) - 1;
 
-        // The most this category can get is the total budget minus what the other categories hold.
-        double others = totalAllotted(budget) - budget.allotted[pick];
-        double maxAllowed = budget.totalBudget - others;
+        // The most this category can get is what it has now plus the money not given out yet.
+        double maxAllowed = budget.allotted[pick] + budget.remainingToAllot();
 
         double amount = InputHelper.readNumber("New amount for " + Budget.CATEGORY_NAMES[pick]);
         while (amount > maxAllowed || amount < budget.spent[pick]) {
@@ -100,21 +83,5 @@ public class BudgetPlanner {
 
         budget.allotted[pick] = amount;
         System.out.println("Category updated.");
-    }
-
-    static double totalAllotted(Budget budget) {
-        double sum = 0;
-        for (int i = 0; i < budget.allotted.length; i++) {
-            sum = sum + budget.allotted[i];
-        }
-        return sum;
-    }
-
-    static double totalSpent(Budget budget) {
-        double sum = 0;
-        for (int i = 0; i < budget.spent.length; i++) {
-            sum = sum + budget.spent[i];
-        }
-        return sum;
     }
 }
