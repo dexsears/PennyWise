@@ -42,7 +42,7 @@ public class DataStorage {
             if (line == null) {
                 return null;
             }
-            budget.totalBudget = Double.parseDouble(line.trim());
+            budget.totalBudget = Budget.round(Double.parseDouble(line.trim()));
 
             // skip the column titles
             br.readLine();
@@ -53,8 +53,8 @@ public class DataStorage {
                     return null;
                 }
                 String[] parts = line.split(",");
-                budget.allotted[i] = Double.parseDouble(parts[1].trim());
-                budget.spent[i] = Double.parseDouble(parts[2].trim());
+                budget.allotted[i] = Budget.round(Double.parseDouble(parts[1].trim()));
+                budget.spent[i] = Budget.round(Double.parseDouble(parts[2].trim()));
             }
 
             return budget;

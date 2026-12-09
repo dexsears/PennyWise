@@ -22,8 +22,8 @@ public class ExpenseTracker {
         }
 
         // add to what was already spent in this category
-        budget.spent[index] += amount;
-        double left = budget.allotted[index] - budget.spent[index];
+        budget.spent[index] = Budget.round(budget.spent[index] + amount);
+        double left = budget.left(index);
 
         System.out.println();
         System.out.println(InputHelper.green(String.format("Recorded %,.2f under %s.", amount, Budget.CATEGORY_NAMES[index])));

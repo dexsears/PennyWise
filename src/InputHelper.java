@@ -72,6 +72,16 @@ public class InputHelper {
       line();
    }
 
+   // reads one line, and exits cleanly if the input is closed
+   private static String readLine() {
+      if (!SCANNER.hasNextLine()) {
+         System.out.println();
+         System.out.println("Input closed. Goodbye!");
+         System.exit(0);
+      }
+      return SCANNER.nextLine().trim();
+   }
+
    // keeps asking until the user types a valid number
    public static double readNumber(String prompt) {
    double number=0;
@@ -79,8 +89,10 @@ public class InputHelper {
 
       do {
          System.out.print(bold(prompt) + yellow(" > "));
-         if (SCANNER.hasNextDouble()) {
-            number=SCANNER.nextDouble();
+         String text = readLine().replace(",", "");
+
+         if (text.matches("-?(\\d+\\.?\\d*|\\.\\d+)")) {
+            number=Double.parseDouble(text);
 
             if (number >= 0 && number <= 1000000000) {
                valid=true;
@@ -90,10 +102,8 @@ public class InputHelper {
          } else {
             System.out.println(red("  That is not a number. Please try again."));
          }
-
-         SCANNER.nextLine();
       } while (valid==false);
-      return number;
+      return Budget.round(number);
    }
 
    // keeps asking until the user types a whole number from min to max
@@ -103,19 +113,17 @@ public class InputHelper {
 
       do {
          System.out.print(bold(prompt) + yellow(" > "));
-         if (SCANNER.hasNextInt()) {
-            choice=SCANNER.nextInt();
+         try {
+            choice=Integer.parseInt(readLine());
 
             if (choice >= min && choice <= max) {
                valid=true;
             } else {
                System.out.println(red("  Please type a number from " + min + " to " + max + "."));
             }
-         } else {
+         } catch (NumberFormatException e) {
             System.out.println(red("  That is not a whole number. Please try again."));
          }
-
-         SCANNER.nextLine();
       } while (valid==false);
       return choice;
    }
@@ -125,7 +133,7 @@ public class InputHelper {
       System.out.println();
       System.out.println(bold(String.format("%-3s%-24s%12s%12s", "#", "Category", "Allotted", "Left")));
       for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
-         double left = budget.allotted[i] - budget.spent[i];
+         double left = budget.left(i);
          System.out.println(yellow(String.format("%-3d", i + 1))
             + String.format("%-24s%,12.2f", Budget.CATEGORY_NAMES[i], budget.allotted[i])
             + leftText(left));
@@ -147,11 +155,9 @@ public class InputHelper {
       System.out.println(bold(String.format("%-3s%-24s%12s%8s%12s%12s", "#", "Category", "Allotted", "%", "Spent", "Left")));
       line();
 
-      double totalSpent = 0;
       for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
-         double left = budget.allotted[i] - budget.spent[i];
+         double left = budget.left(i);
          double percent = budget.allotted[i] / budget.totalBudget * 100;
-         totalSpent += budget.spent[i];
 
          String row = yellow(String.format("%-3d", i + 1))
             + String.format("%-24s%,12.2f%7.1f%%%,12.2f", Budget.CATEGORY_NAMES[i], budget.allotted[i], percent, budget.spent[i])
@@ -163,8 +169,8 @@ public class InputHelper {
       }
 
       line();
-      double totalLeft = budget.totalAllotted() - totalSpent;
-      System.out.println(bold(String.format("%-27s%,12.2f%8s%,12.2f", "Total", budget.totalAllotted(), "", totalSpent))
+      double totalLeft = Budget.round(budget.totalAllotted() - budget.totalSpent());
+      System.out.println(bold(String.format("%-27s%,12.2f%8s%,12.2f", "Total", budget.totalAllotted(), "", budget.totalSpent()))
          + leftText(totalLeft));
       System.out.println();
       System.out.println("Not yet allotted  " + yellow(String.format("%,.2f", budget.remainingToAllot())));

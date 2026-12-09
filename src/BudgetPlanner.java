@@ -35,6 +35,10 @@ public class BudgetPlanner {
     static void setupBudget(Budget budget) {
         InputHelper.printTitle("Set Up New Budget");
         budget.totalBudget = InputHelper.readNumber("Total budget");
+        while (budget.totalBudget == 0) {
+            System.out.println(InputHelper.red("  Total budget must be greater than zero."));
+            budget.totalBudget = InputHelper.readNumber("Total budget");
+        }
 
         // money not given to a category yet
         double remaining = budget.totalBudget;
@@ -53,7 +57,7 @@ public class BudgetPlanner {
 
             budget.allotted[i] = amount;
             budget.spent[i] = 0;
-            remaining = remaining - amount;
+            remaining = Budget.round(remaining - amount);
         }
 
         System.out.println();
@@ -74,7 +78,14 @@ public class BudgetPlanner {
         int pick = InputHelper.readChoice("Which category", 1, Budget.CATEGORY_NAMES.length) - 1;
 
         // a category can grow by the money not given out yet
-        double maxAllowed = budget.allotted[pick] + budget.remainingToAllot();
+        double maxAllowed = Budget.round(budget.allotted[pick] + budget.remainingToAllot());
+
+        // no valid amount exists here, so stop instead of looping forever
+        if (maxAllowed < budget.spent[pick]) {
+            System.out.println();
+            System.out.println(InputHelper.red("You have already spent more than this category can hold. Lower another category first to free up money."));
+            return;
+        }
 
         System.out.println();
         System.out.println(InputHelper.bold(Budget.CATEGORY_NAMES[pick]));
