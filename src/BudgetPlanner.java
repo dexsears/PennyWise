@@ -1,6 +1,7 @@
 public class BudgetPlanner {
 
     public static void main(String[] args) {
+        // load saved data, or start fresh if there is none
         Budget budget = DataStorage.loadData();
         if (budget == null) {
             budget = new Budget();
@@ -9,7 +10,7 @@ public class BudgetPlanner {
         boolean running = true;
         while (running) {
             InputHelper.showMenu();
-            int choice = InputHelper.readChoice("choose an option", 1, 5);
+            int choice = InputHelper.readChoice("Choose an option", 1, 5);
 
             if (choice == 1) {
                 setupBudget(budget);
@@ -23,28 +24,31 @@ public class BudgetPlanner {
                 running = false;
             }
 
+            // save after every action so nothing is lost
             DataStorage.saveData(budget);
         }
         System.out.println();
-        System.out.println(InputHelper.green("all saved, bye!"));
+        System.out.println(InputHelper.green("Your data is saved. Goodbye!"));
     }
 
+    // asks for the total, then how much goes to each category
     static void setupBudget(Budget budget) {
-        InputHelper.printTitle("set up new budget");
-        budget.totalBudget = InputHelper.readNumber("total budget");
+        InputHelper.printTitle("Set Up New Budget");
+        budget.totalBudget = InputHelper.readNumber("Total budget");
 
+        // money not given to a category yet
         double remaining = budget.totalBudget;
 
         for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
             System.out.println();
             System.out.println(InputHelper.yellow(String.format("[%d/%d]", i + 1, Budget.CATEGORY_NAMES.length))
                 + " " + InputHelper.bold(Budget.CATEGORY_NAMES[i]));
-            System.out.println("left to give out  " + InputHelper.yellow(String.format("%,.2f", remaining)));
-            double amount = InputHelper.readNumber("amount");
+            System.out.println("Money left to give out  " + InputHelper.yellow(String.format("%,.2f", remaining)));
+            double amount = InputHelper.readNumber("Amount");
 
             while (amount > remaining) {
-                System.out.println(InputHelper.red("  thats more than whats left, try again"));
-                amount = InputHelper.readNumber("amount");
+                System.out.println(InputHelper.red("  That is more than what is left. Try again."));
+                amount = InputHelper.readNumber("Amount");
             }
 
             budget.allotted[i] = amount;
@@ -53,38 +57,43 @@ public class BudgetPlanner {
         }
 
         System.out.println();
-        System.out.println(InputHelper.green("budget set up"));
+        System.out.println(InputHelper.green("Budget set up."));
         InputHelper.showSummary(budget);
     }
 
+    // changes the amount for one category
     static void editCategory(Budget budget) {
         if (budget.totalBudget == 0) {
-            System.out.println(InputHelper.red("set up a budget first."));
+            System.out.println(InputHelper.red("Set up a budget first."));
             return;
         }
 
-        InputHelper.printTitle("edit a category");
+        InputHelper.printTitle("Edit a Category");
         InputHelper.showCategoryList(budget);
 
-        int pick = InputHelper.readChoice("which category", 1, Budget.CATEGORY_NAMES.length) - 1;
+        int pick = InputHelper.readChoice("Which category", 1, Budget.CATEGORY_NAMES.length) - 1;
+
+        // a category can grow by the money not given out yet
         double maxAllowed = budget.allotted[pick] + budget.remainingToAllot();
 
         System.out.println();
         System.out.println(InputHelper.bold(Budget.CATEGORY_NAMES[pick]));
-        System.out.printf("you can set it from %,.2f to %,.2f%n", budget.spent[pick], maxAllowed);
+        System.out.printf("You can set it from %,.2f to %,.2f.%n", budget.spent[pick], maxAllowed);
 
-        double amount = InputHelper.readNumber("new amount");
+        double amount = InputHelper.readNumber("New amount");
+
+        // it cannot go above the limit or below what was already spent
         while (amount > maxAllowed || amount < budget.spent[pick]) {
             if (amount > maxAllowed) {
-                System.out.println(InputHelper.red(String.format("  too high, the most you can give is %,.2f", maxAllowed)));
+                System.out.println(InputHelper.red(String.format("  Too high. The most you can give is %,.2f.", maxAllowed)));
             } else {
-                System.out.println(InputHelper.red(String.format("  too low, you already spent %,.2f here", budget.spent[pick])));
+                System.out.println(InputHelper.red(String.format("  Too low. You already spent %,.2f here.", budget.spent[pick])));
             }
-            amount = InputHelper.readNumber("new amount");
+            amount = InputHelper.readNumber("New amount");
         }
 
         budget.allotted[pick] = amount;
         System.out.println();
-        System.out.println(InputHelper.green("category updated."));
+        System.out.println(InputHelper.green("Category updated."));
     }
 }
