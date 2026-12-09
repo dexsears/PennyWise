@@ -2,7 +2,7 @@ public class ExpenseTracker {
 
     public static void recordExpense(Budget budget) {
         if (budget == null || budget.totalBudget == 0) {
-            System.out.println("no budget found, set one up first.");
+            System.out.println(InputHelper.red("no budget found, set one up first."));
             return;
         }
 
@@ -15,7 +15,7 @@ public class ExpenseTracker {
         double amount = InputHelper.readNumber("expense amount");
 
         if (amount <= 0) {
-            System.out.println("expense has to be more than zero");
+            System.out.println(InputHelper.red("expense has to be more than zero"));
             return;
         }
 
@@ -23,12 +23,12 @@ public class ExpenseTracker {
         double left = budget.allotted[index] - budget.spent[index];
 
         System.out.println();
-        System.out.printf("recorded %,.2f under %s%n", amount, Budget.CATEGORY_NAMES[index]);
+        System.out.println(InputHelper.green(String.format("recorded %,.2f under %s", amount, Budget.CATEGORY_NAMES[index])));
 
         if (left < 0) {
-            System.out.printf("careful, %s is over by %,.2f%n", Budget.CATEGORY_NAMES[index], -left);
+            System.out.println(InputHelper.red(String.format("careful, %s is over by %,.2f", Budget.CATEGORY_NAMES[index], -left)));
         } else {
-            System.out.printf("%s has %,.2f left.%n", Budget.CATEGORY_NAMES[index], left);
+            System.out.println(String.format("%s has ", Budget.CATEGORY_NAMES[index]) + InputHelper.green(String.format("%,.2f", left)) + " left.");
         }
     }
 }
