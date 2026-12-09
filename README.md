@@ -49,10 +49,6 @@ Type the number of the option and press Enter.
 | InputHelper.java | Shows the menu, reads what the user types, and shows the summary |
 | ExpenseTracker.java | Records expenses |
 
-## Screenshot
-
-Add a screenshot of the menu here.
-
 ## Team
 
 - Dex Sears P. Bucane
