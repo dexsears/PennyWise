@@ -2,6 +2,8 @@
 
 A console budget planner written in Java for students. You set a total budget, split it across categories, record what you spend, and your data is saved so it is still there the next time you run the program.
 
+![Main Menu](<Test Cases/TC01 Main Menu.png>)
+
 ## Features
 
 - Set up a budget by entering a total and giving an amount to each category
