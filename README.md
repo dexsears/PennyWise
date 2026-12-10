@@ -20,7 +20,7 @@ The categories are rent or boarding house, food, bills, transportation, school n
 
 ## How to run
 
-Open a terminal in the project folder, then run these two commands.
+Open a terminal (Powershell for Windows) in the project folder, then run these two commands.
 
 ```
 javac *.java
