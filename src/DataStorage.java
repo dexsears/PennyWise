@@ -42,7 +42,8 @@ public class DataStorage {
             if (line == null) {
                 return null;
             }
-            budget.totalBudget = Double.parseDouble(line.trim());
+            // values are rounded so old save files with tiny math errors load clean
+            budget.totalBudget = InputHelper.roundMoney(Double.parseDouble(line.trim()));
 
             // skip the column titles
             br.readLine();
@@ -53,8 +54,8 @@ public class DataStorage {
                     return null;
                 }
                 String[] parts = line.split(",");
-                budget.allotted[i] = Double.parseDouble(parts[1].trim());
-                budget.spent[i] = Double.parseDouble(parts[2].trim());
+                budget.allotted[i] = InputHelper.roundMoney(Double.parseDouble(parts[1].trim()));
+                budget.spent[i] = InputHelper.roundMoney(Double.parseDouble(parts[2].trim()));
             }
 
             return budget;

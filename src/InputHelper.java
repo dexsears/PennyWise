@@ -29,7 +29,7 @@ public class InputHelper {
    public static void showMenu() {
       System.out.println();
       System.out.println(RED + LINE + RESET);
-      System.out.println(BOLD_RED + "Penny" + BLUE + "Wise" + RESET + GRAY + "  Student budget planner" + RESET);
+      System.out.println(BOLD_RED + "Penny" + BLUE + "wise" + RESET + GRAY + "  Student budget planner" + RESET);
       System.out.println(RED + LINE + RESET);
       System.out.println("  " + YELLOW + "1" + RESET + "  Set up new budget");
       System.out.println("  " + YELLOW + "2" + RESET + "  View my budget");
@@ -48,7 +48,11 @@ public class InputHelper {
          System.out.print(BOLD + prompt + RESET + YELLOW + " > " + RESET);
          String text = SCANNER.nextLine();
          text = text.trim();
-         text = text.replace(",", "");
+
+         // commas only count as thousands separators, like 1,500
+         if (text.matches("\\d{1,3}(,\\d{3})+(\\.\\d+)?")) {
+            text = text.replace(",", "");
+         }
 
          try {
             number = Double.parseDouble(text);
