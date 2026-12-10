@@ -18,16 +18,13 @@ public class InputHelper {
       return paint("\u001B[31m", text);
    }
 
-   public static String green(String text) {
-      return paint("\u001B[32m", text);
-   }
-
    public static String yellow(String text) {
       return paint("\u001B[33m", text);
    }
 
-   public static String cyan(String text) {
-      return paint("\u001B[1;36m", text);
+   // bold red, used for the brand name
+   public static String brand(String text) {
+      return paint("\u001B[1;31m", text);
    }
 
    public static String gray(String text) {
@@ -38,13 +35,13 @@ public class InputHelper {
       return paint("\u001B[1m", text);
    }
 
-   // green when money is left, red when overspent
+   // bold when money is left, red when overspent
    public static String leftText(double left) {
       String text = String.format("%,12.2f", left);
       if (left < 0) {
          return red(text);
       }
-      return green(text);
+      return bold(text);
    }
 
    public static void line() {
@@ -52,18 +49,21 @@ public class InputHelper {
       for (int i = 0; i < 76; i++) {
          dashes += "-";
       }
-      System.out.println(gray(dashes));
+      System.out.println(red(dashes));
    }
 
    public static void printTitle(String title) {
       System.out.println();
       line();
-      System.out.println(cyan(title));
+      System.out.println(bold(title));
       line();
    }
 
    public static void showMenu() {
-      printTitle("Student Budget Planner");
+      System.out.println();
+      line();
+      System.out.println(brand("Pennywise") + gray("  Student budget planner"));
+      line();
       System.out.println("  " + yellow("1") + "  Set up new budget");
       System.out.println("  " + yellow("2") + "  View my budget");
       System.out.println("  " + yellow("3") + "  Edit a category");

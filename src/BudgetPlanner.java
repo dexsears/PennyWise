@@ -28,7 +28,7 @@ public class BudgetPlanner {
             DataStorage.saveData(budget);
         }
         System.out.println();
-        System.out.println(InputHelper.green("Your data is saved. Goodbye!"));
+        System.out.println(InputHelper.bold("Your data is saved. Thanks for using ") + InputHelper.brand("Pennywise") + InputHelper.bold("!"));
     }
 
     // asks for the total, then how much goes to each category
@@ -61,7 +61,7 @@ public class BudgetPlanner {
         }
 
         System.out.println();
-        System.out.println(InputHelper.green("Budget set up."));
+        System.out.println(InputHelper.bold("Budget set up."));
         InputHelper.showSummary(budget);
     }
 
@@ -105,6 +105,6 @@ public class BudgetPlanner {
 
         budget.allotted[pick] = amount;
         System.out.println();
-        System.out.println(InputHelper.green("Category updated."));
+        System.out.println(InputHelper.bold("Category updated."));
     }
 }

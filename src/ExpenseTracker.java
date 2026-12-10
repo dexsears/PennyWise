@@ -26,12 +26,12 @@ public class ExpenseTracker {
         double left = budget.left(index);
 
         System.out.println();
-        System.out.println(InputHelper.green(String.format("Recorded %,.2f under %s.", amount, Budget.CATEGORY_NAMES[index])));
+        System.out.println(InputHelper.bold(String.format("Recorded %,.2f under %s.", amount, Budget.CATEGORY_NAMES[index])));
 
         if (left < 0) {
             System.out.println(InputHelper.red(String.format("Warning, %s is over budget by %,.2f.", Budget.CATEGORY_NAMES[index], -left)));
         } else {
-            System.out.println(String.format("%s has ", Budget.CATEGORY_NAMES[index]) + InputHelper.green(String.format("%,.2f", left)) + " left.");
+            System.out.println(String.format("%s has ", Budget.CATEGORY_NAMES[index]) + InputHelper.bold(String.format("%,.2f", left)) + " left.");
         }
     }
 }
