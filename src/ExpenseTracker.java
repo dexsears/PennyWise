@@ -2,7 +2,7 @@ public class ExpenseTracker {
 
     public static void recordExpense(Budget budget) {
         if (budget == null || budget.totalBudget == 0) {
-            System.out.println(InputHelper.red("No budget found. Please set up a budget first."));
+            System.out.println(InputHelper.RED + "No budget found. Please set up a budget first." + InputHelper.RESET);
             return;
         }
 
@@ -17,21 +17,21 @@ public class ExpenseTracker {
         double amount = InputHelper.readNumber("Expense amount");
 
         if (amount <= 0) {
-            System.out.println(InputHelper.red("Expense amount must be greater than zero."));
+            System.out.println(InputHelper.RED + "Expense amount must be greater than zero." + InputHelper.RESET);
             return;
         }
 
         // add to what was already spent in this category
-        budget.spent[index] = Budget.round(budget.spent[index] + amount);
-        double left = budget.left(index);
+        budget.spent[index] = InputHelper.roundMoney(budget.spent[index] + amount);
+        double left = InputHelper.roundMoney(budget.allotted[index] - budget.spent[index]);
 
         System.out.println();
-        System.out.println(InputHelper.bold(String.format("Recorded %,.2f under %s.", amount, Budget.CATEGORY_NAMES[index])));
+        System.out.printf(InputHelper.BOLD + "Recorded %,.2f under %s." + InputHelper.RESET + "%n", amount, Budget.CATEGORY_NAMES[index]);
 
         if (left < 0) {
-            System.out.println(InputHelper.red(String.format("Warning, %s is over budget by %,.2f.", Budget.CATEGORY_NAMES[index], -left)));
+            System.out.printf(InputHelper.RED + "Warning, %s is over budget by %,.2f." + InputHelper.RESET + "%n", Budget.CATEGORY_NAMES[index], -left);
         } else {
-            System.out.println(String.format("%s has ", Budget.CATEGORY_NAMES[index]) + InputHelper.bold(String.format("%,.2f", left)) + " left.");
+            System.out.printf("%s has " + InputHelper.BOLD + "%,.2f" + InputHelper.RESET + " left.%n", Budget.CATEGORY_NAMES[index], left);
         }
     }
 }

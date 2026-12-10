@@ -3,83 +3,40 @@ import java.util.Scanner;
 public class InputHelper {
    public static final Scanner SCANNER = new Scanner (System.in);
 
-   // set to false if the colors show up as strange symbols
-   public static final boolean USE_COLOR = true;
+   // console colors, set all of these to empty quotes if the colors look broken
+   public static final String RESET = "\u001B[0m";
+   public static final String RED = "\u001B[31m";
+   public static final String YELLOW = "\u001B[33m";
+   public static final String GRAY = "\u001B[90m";
+   public static final String BOLD = "\u001B[1m";
+   public static final String BOLD_RED = "\u001B[1;31m";
+   public static final String BLUE = "\u001B[1;94m";
 
-   // wraps text in a color code, or returns it as is when colors are off
-   public static String paint(String code, String text) {
-      if (USE_COLOR) {
-         return code + text + "\u001B[0m";
-      }
-      return text;
-   }
+   public static final String LINE = "----------------------------------------------------------------------------";
 
-   public static String red(String text) {
-      return paint("\u001B[31m", text);
-   }
-
-   public static String yellow(String text) {
-      return paint("\u001B[33m", text);
-   }
-
-   // bold red, used for the brand name
-   public static String brand(String text) {
-      return paint("\u001B[1;31m", text);
-   }
-
-   public static String gray(String text) {
-      return paint("\u001B[90m", text);
-   }
-
-   public static String bold(String text) {
-      return paint("\u001B[1m", text);
-   }
-
-   // bold when money is left, red when overspent
-   public static String leftText(double left) {
-      String text = String.format("%,12.2f", left);
-      if (left < 0) {
-         return red(text);
-      }
-      return bold(text);
-   }
-
-   public static void line() {
-      String dashes = "";
-      for (int i = 0; i < 76; i++) {
-         dashes += "-";
-      }
-      System.out.println(red(dashes));
+   // rounds money to 2 decimals so tiny math errors do not show up
+   public static double roundMoney(double amount) {
+      return Math.round(amount * 100) / 100.0;
    }
 
    public static void printTitle(String title) {
       System.out.println();
-      line();
-      System.out.println(bold(title));
-      line();
+      System.out.println(RED + LINE + RESET);
+      System.out.println(BOLD + title + RESET);
+      System.out.println(RED + LINE + RESET);
    }
 
    public static void showMenu() {
       System.out.println();
-      line();
-      System.out.println(brand("Pennywise") + gray("  Student budget planner"));
-      line();
-      System.out.println("  " + yellow("1") + "  Set up new budget");
-      System.out.println("  " + yellow("2") + "  View my budget");
-      System.out.println("  " + yellow("3") + "  Edit a category");
-      System.out.println("  " + yellow("4") + "  Record an expense");
-      System.out.println("  " + yellow("5") + "  Exit");
-      line();
-   }
-
-   // reads one line, and exits cleanly if the input is closed
-   private static String readLine() {
-      if (!SCANNER.hasNextLine()) {
-         System.out.println();
-         System.out.println("Input closed. Goodbye!");
-         System.exit(0);
-      }
-      return SCANNER.nextLine().trim();
+      System.out.println(RED + LINE + RESET);
+      System.out.println(BOLD_RED + "Penny" + BLUE + "Wise" + RESET + GRAY + "  Student budget planner" + RESET);
+      System.out.println(RED + LINE + RESET);
+      System.out.println("  " + YELLOW + "1" + RESET + "  Set up new budget");
+      System.out.println("  " + YELLOW + "2" + RESET + "  View my budget");
+      System.out.println("  " + YELLOW + "3" + RESET + "  Edit a category");
+      System.out.println("  " + YELLOW + "4" + RESET + "  Record an expense");
+      System.out.println("  " + YELLOW + "5" + RESET + "  Exit");
+      System.out.println(RED + LINE + RESET);
    }
 
    // keeps asking until the user types a valid number
@@ -88,22 +45,24 @@ public class InputHelper {
    boolean valid=false;
 
       do {
-         System.out.print(bold(prompt) + yellow(" > "));
-         String text = readLine().replace(",", "");
+         System.out.print(BOLD + prompt + RESET + YELLOW + " > " + RESET);
+         String text = SCANNER.nextLine();
+         text = text.trim();
+         text = text.replace(",", "");
 
-         if (text.matches("-?(\\d+\\.?\\d*|\\.\\d+)")) {
-            number=Double.parseDouble(text);
+         try {
+            number = Double.parseDouble(text);
 
             if (number >= 0 && number <= 1000000000) {
                valid=true;
             } else {
-               System.out.println(red("  Please type a number from 0 to 1,000,000,000."));
+               System.out.println(RED + "  Please type a number from 0 to 1,000,000,000." + RESET);
             }
-         } else {
-            System.out.println(red("  That is not a number. Please try again."));
+         } catch (NumberFormatException e) {
+            System.out.println(RED + "  That is not a number. Please try again." + RESET);
          }
       } while (valid==false);
-      return Budget.round(number);
+      return roundMoney(number);
    }
 
    // keeps asking until the user types a whole number from min to max
@@ -112,17 +71,20 @@ public class InputHelper {
    boolean valid = false;
 
       do {
-         System.out.print(bold(prompt) + yellow(" > "));
+         System.out.print(BOLD + prompt + RESET + YELLOW + " > " + RESET);
+         String text = SCANNER.nextLine();
+         text = text.trim();
+
          try {
-            choice=Integer.parseInt(readLine());
+            choice = Integer.parseInt(text);
 
             if (choice >= min && choice <= max) {
                valid=true;
             } else {
-               System.out.println(red("  Please type a number from " + min + " to " + max + "."));
+               System.out.println(RED + "  Please type a number from " + min + " to " + max + "." + RESET);
             }
          } catch (NumberFormatException e) {
-            System.out.println(red("  That is not a whole number. Please try again."));
+            System.out.println(RED + "  That is not a whole number. Please try again." + RESET);
          }
       } while (valid==false);
       return choice;
@@ -131,12 +93,17 @@ public class InputHelper {
    // short table used by the edit and record screens
    public static void showCategoryList(Budget budget) {
       System.out.println();
-      System.out.println(bold(String.format("%-3s%-24s%12s%12s", "#", "Category", "Allotted", "Left")));
+      System.out.printf(BOLD + "%-3s%-24s%12s%12s" + RESET + "%n", "#", "Category", "Allotted", "Left");
+
       for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
-         double left = budget.left(i);
-         System.out.println(yellow(String.format("%-3d", i + 1))
-            + String.format("%-24s%,12.2f", Budget.CATEGORY_NAMES[i], budget.allotted[i])
-            + leftText(left));
+         double left = roundMoney(budget.allotted[i] - budget.spent[i]);
+
+         System.out.printf(YELLOW + "%-3d" + RESET + "%-24s%,12.2f", i + 1, Budget.CATEGORY_NAMES[i], budget.allotted[i]);
+         if (left < 0) {
+            System.out.printf(RED + "%,12.2f" + RESET + "%n", left);
+         } else {
+            System.out.printf(BOLD + "%,12.2f" + RESET + "%n", left);
+         }
       }
       System.out.println();
    }
@@ -145,34 +112,43 @@ public class InputHelper {
    public static void showSummary(Budget budget) {
       if (budget.totalBudget == 0) {
          System.out.println();
-         System.out.println(yellow("No budget yet. Choose 1 in the menu to set one up."));
+         System.out.println(YELLOW + "No budget yet. Choose 1 in the menu to set one up." + RESET);
          return;
       }
 
       printTitle("My Budget");
-      System.out.println("Total budget  " + bold(String.format("%,.2f", budget.totalBudget)));
+      System.out.printf("Total budget  " + BOLD + "%,.2f" + RESET + "%n", budget.totalBudget);
       System.out.println();
-      System.out.println(bold(String.format("%-3s%-24s%12s%8s%12s%12s", "#", "Category", "Allotted", "%", "Spent", "Left")));
-      line();
+      System.out.printf(BOLD + "%-3s%-24s%12s%8s%12s%12s" + RESET + "%n", "#", "Category", "Allotted", "%", "Spent", "Left");
+      System.out.println(RED + LINE + RESET);
 
+      double totalSpent = 0;
       for (int i = 0; i < Budget.CATEGORY_NAMES.length; i++) {
-         double left = budget.left(i);
+         double left = roundMoney(budget.allotted[i] - budget.spent[i]);
          double percent = budget.allotted[i] / budget.totalBudget * 100;
+         totalSpent = totalSpent + budget.spent[i];
 
-         String row = yellow(String.format("%-3d", i + 1))
-            + String.format("%-24s%,12.2f%7.1f%%%,12.2f", Budget.CATEGORY_NAMES[i], budget.allotted[i], percent, budget.spent[i])
-            + leftText(left);
+         System.out.printf(YELLOW + "%-3d" + RESET + "%-24s%,12.2f%7.1f%%%,12.2f", i + 1, Budget.CATEGORY_NAMES[i], budget.allotted[i], percent, budget.spent[i]);
          if (left < 0) {
-            row += red("  Over");
+            System.out.printf(RED + "%,12.2f  Over" + RESET + "%n", left);
+         } else {
+            System.out.printf(BOLD + "%,12.2f" + RESET + "%n", left);
          }
-         System.out.println(row);
       }
 
-      line();
-      double totalLeft = Budget.round(budget.totalAllotted() - budget.totalSpent());
-      System.out.println(bold(String.format("%-27s%,12.2f%8s%,12.2f", "Total", budget.totalAllotted(), "", budget.totalSpent()))
-         + leftText(totalLeft));
+      totalSpent = roundMoney(totalSpent);
+      double totalAllotted = roundMoney(budget.totalAllotted());
+      double totalLeft = roundMoney(totalAllotted - totalSpent);
+
+      System.out.println(RED + LINE + RESET);
+      System.out.printf(BOLD + "%-27s%,12.2f%8s%,12.2f" + RESET, "Total", totalAllotted, "", totalSpent);
+      if (totalLeft < 0) {
+         System.out.printf(RED + "%,12.2f" + RESET + "%n", totalLeft);
+      } else {
+         System.out.printf(BOLD + "%,12.2f" + RESET + "%n", totalLeft);
+      }
+
       System.out.println();
-      System.out.println("Not yet allotted  " + yellow(String.format("%,.2f", budget.remainingToAllot())));
+      System.out.printf("Not yet allotted  " + YELLOW + "%,.2f" + RESET + "%n", roundMoney(budget.remainingToAllot()));
    }
 }
